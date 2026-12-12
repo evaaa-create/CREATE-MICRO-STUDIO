@@ -8,6 +8,7 @@ const headerHTML = `
      <a href="membership.html">Членство</a>
      <a href="about.html">О студии</a>
      <a href="account.html">Аккаунт</a>
+     <a href="updates.html">Что нового</a>
    </nav>
  </div>
 </header>
@@ -44,3 +45,8 @@ document.getElementById("site-header").innerHTML = headerHTML;
 document.getElementById("site-footer").innerHTML = footerHTML;
 
 renderProducts("featured-list", products.slice(0, 2));
+
+const favicon = document.createElement("link");
+favicon.rel = "icon";
+favicon.href = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>";
+document.head.appendChild(favicon);
