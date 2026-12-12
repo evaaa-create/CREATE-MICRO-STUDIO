@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Font Pair Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&family=Montserrat&family=Roboto&family=Rubik&family=Raleway&family=Oswald&family=Playfair+Display&family=Lora&family=PT+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <h1>Font Pair Lab</h1>
+    <p>Выбери шрифты для заголовка и текста и сразу смотри результат.</p>
+
+    <div class="lab">
+      <div class="lab-controls">
+        <label>
+          Шрифт заголовка
+          <select id="heading-font"></select>
+        </label>
+
+        <label>
+          Шрифт текста
+          <select id="body-font"></select>
+        </label>
+
+        <label>
+          Текст заголовка
+          <input id="heading-text" type="text" value="Заголовок вашего проекта">
+        </label>
+
+        <label>
+          Основной текст
+          <textarea id="body-text" rows="4">Это пример основного текста. Подбери шрифты, которые хорошо смотрятся вместе, и сохрани понравившуюся пару.</textarea>
+        </label>
+        <label>
+          Цвет фона
+         <input id="color-bg" type="color" value="#ffffff">
+        </label>
+
+        <label>
+         Цвет текста
+         <input id="color-text" type="color" value="#222222">
+        </label>
+
+        <label>
+         Цвет заголовка
+         <input id="color-heading" type="color" value="#222222">
+        </label>
+
+        <div class="lab-buttons">
+          <button id="random-pair" class="button" type="button">Случайная пара</button>
+          <button id="save-pair" class="button" type="button">Сохранить пару</button>
+        </div>
+      </div>
+
+      <div class="lab-preview card">
+        <h2 id="preview-heading"></h2>
+        <p id="preview-body"></p>
+      </div>
+    </div>
+
+    <h2>Сохранённые пары</h2>
+      <h2>Готовые пары</h2>
+<div class="filters">
+  <select id="mood-select"></select>
+</div>
+<div id="preset-list" class="card-grid"></div>
+
+    <div id="saved-list" class="card-grid"></div><h2>Экспорт</h2>
+    <p>Скопируй готовый код для своего проекта.</p>
+    <pre id="export-code" class="code-block"></pre>
+    <button id="copy-css" class="button" type="button">Скопировать код</button>
+    <p id="copy-message" class="status"></p>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/fonts.js"></script>
+  <script src="js/pairs.js"></script>
+  <script src="js/font-pair-lab.js"></script>
+</body>
+</html>
