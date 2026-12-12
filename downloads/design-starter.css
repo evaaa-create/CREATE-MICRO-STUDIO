@@ -1,0 +1,77 @@
+/*
+  CREATE MICRO STUDIO — Стартовый набор CSS
+  Как использовать:
+  1. Подключи нужные шрифты в <head> страницы:
+     <link href="https://fonts.googleapis.com/css2?family=Inter&family=Montserrat&display=swap" rel="stylesheet">
+  2. Подключи этот файл:
+     <link rel="stylesheet" href="design-starter.css">
+  3. Меняй значения в блоке :root под свой проект.
+*/
+
+:root {
+  /* Цвета */
+  --color-bg: #f7f5fb;
+  --color-surface: #ffffff;
+  --color-text: #222222;
+  --color-text-muted: #666666;
+  --color-accent: #6a4cff;
+  --color-border: #dddddd;
+
+  /* Шрифты */
+  --font-heading: "Montserrat", sans-serif;
+  --font-text: "Inter", sans-serif;
+
+  /* Отступы */
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 32px;
+
+  /* Скругления и ширина */
+  --radius-m: 8px;
+  --page-width: 960px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+.container {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--space-m);
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  padding: var(--space-m);
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 16px;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: 0.85;
+}

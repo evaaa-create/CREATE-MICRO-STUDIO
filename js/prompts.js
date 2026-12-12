@@ -25,18 +25,15 @@ function buildPrompt() {
 
 function copyText(text, messageId) {
   const message = document.getElementById(messageId);
-  if (!text) {
-    if (message) message.textContent = "Пока нечего копировать.";
-    return;
-  }
+  if (!text) return;
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(function () {
-      if (message) message.textContent = "Скопировано!";
+      if (message) message.textContent = t("common.copied");
     }).catch(function () {
-      if (message) message.textContent = "Не удалось скопировать. Выдели текст и нажми Ctrl+C.";
+      if (message) message.textContent = t("palette.copyFail");
     });
   } else if (message) {
-    message.textContent = "Не удалось скопировать. Выдели текст и нажми Ctrl+C.";
+    message.textContent = t("palette.copyFail");
   }
 }
 
@@ -84,7 +81,7 @@ function renderPrompts() {
 
   if (result.length === 0) {
     const empty = document.createElement("p");
-    empty.textContent = "Ничего не найдено.";
+    empty.textContent = t("common.notFound");
     list.appendChild(empty);
     return;
   }
@@ -99,7 +96,7 @@ function renderPrompts() {
 
     const status = document.createElement("p");
     status.className = "status";
-    status.textContent = p.category + " · " + p.date + (isNewPrompt(p.date) ? " · Новое" : "");
+    status.textContent = tv(p.category) + " · " + p.date + (isNewPrompt(p.date) ? " · " + t("common.new") : "");
     card.appendChild(status);
 
     const text = document.createElement("pre");
@@ -109,7 +106,7 @@ function renderPrompts() {
 
     const button = document.createElement("button");
     button.className = "button";
-    button.textContent = "Скопировать";
+    button.textContent = t("common.copy");
     button.dataset.id = p.id;
     card.appendChild(button);
 
@@ -131,7 +128,7 @@ function setupLibrary() {
   categories.forEach(function (name) {
     const option = document.createElement("option");
     option.value = name;
-    option.textContent = name;
+    option.textContent = tv(name);
     select.appendChild(option);
   });
 
@@ -146,9 +143,9 @@ function setupLibrary() {
     });
     if (found && navigator.clipboard) {
       navigator.clipboard.writeText(found.text);
-      button.textContent = "Скопировано!";
+      button.textContent = t("common.copied");
       setTimeout(function () {
-        button.textContent = "Скопировать";
+        button.textContent = t("common.copy");
       }, 1500);
     }
   });

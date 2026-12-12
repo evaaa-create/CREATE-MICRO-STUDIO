@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1 .0">
+    <meta name="description" content="Бесплатные инструменты: подбор шрифтов, генератор палитр, конструктор промптов.">
     <title>Бесплатные инструменты</title>
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="style.css">
@@ -10,26 +11,32 @@
 <body>
    <div id="site-header"></div> 
    <main class="container">
-    <h1>Бесплатные инструменты</h1>
-    <p>Здесь будут бесплатные онлайн-инструменты.</p>
-    
-    <div class="card-grid">
-        <article class="card">
-            <h3>Font Pair Lab</h3>
-            <p>Подбор сочетаницй шрифтов. В разработке.</p>
-            <a class="button" href="font-pair-lab.html">Открыть</a>
-            <div class="card">
-            <h3>Промпты для нейросетей</h3>
-            <p>Конструктор промптов и подборка готовых. Первая версия.</p>
-             <a class="button" href="prompts.html">Открыть</a>
-            <div class="card">
-  
-        </article>
-      </div>
+<h1 data-i18n="tools.title">Инструменты</h1>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>Font Pair Lab</h3>
+    <p data-i18n="tools.fpl.text">Подбор сочетаний шрифтов. Первая версия.</p>
+    <a class="button" href="font-pair-lab.html" data-i18n="common.open">Открыть</a>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="tools.prompts.title">Промпты для нейросетей</h3>
+    <p data-i18n="tools.prompts.text">Конструктор промптов и подборка готовых. Первая версия.</p>
+    <a class="button" href="prompts.html" data-i18n="common.open">Открыть</a>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="tools.palette.title">Генератор палитр</h3>
+    <p data-i18n="tools.palette.text">Случайные гармоничные палитры, закрепление цветов и экспорт в CSS. Первая версия.</p>
+    <a class="button" href="palette.html" data-i18n="common.open">Открыть</a>
+  </div>
+</div>
     </main>
     <div id="site-footer"></div>
     
    <script src="js/data.js"></script>
+   <script src="js/i18n.js"></script>
    <script src="js/components.js"></script>
 </body>
 </html>

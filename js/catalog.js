@@ -8,7 +8,7 @@ function renderProductDetail(){
         return item.id === id;
     });
     if (!product) {
-        container.innerHTML = "<p>Продукт не найден.</p>";
+        container.innerHTML ="<p> t(catalog.notFound)</p>";
         return;
     }
     document.title = product.name;
@@ -17,7 +17,7 @@ function renderProductDetail(){
     <p class="status">${product.category}  ${product.status}</p>
     <p>${product.details}</p>
     <p class="price">${product.price}</p>
-    <button class="button" disabled>Получить доступ (скоро)</button>
+    <button class="button" disabled>t("catalog.getAccess")</button>
     `;
 }
 function filterProducts() {

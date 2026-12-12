@@ -11,14 +11,14 @@ function renderUpdates() {
     card.className = "card";
 
     const title = document.createElement("h3");
-    title.textContent = item.title;
+   title.textContent = pick(item, "title");
 
     const date = document.createElement("p");
     date.className = "status";
     date.textContent = item.date;
 
     const text = document.createElement("p");
-    text.textContent = item.text;
+    text.textContent = pick(item, "text");
 
     card.appendChild(title);
     card.appendChild(date);

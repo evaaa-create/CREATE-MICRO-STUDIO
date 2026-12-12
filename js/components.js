@@ -1,17 +1,23 @@
 const headerHTML = `
-<header class="site-header">
- <div class="container">
-  <nav>
-     <a href="index.html">Главная</a>
-     <a href="products.html">Продукты</a>
-     <a href="tools.html">Инструменты</a>
-     <a href="membership.html">Членство</a>
-     <a href="about.html">О студии</a>
-     <a href="account.html">Аккаунт</a>
-     <a href="updates.html">Что нового</a>
-   </nav>
- </div>
-</header>
+  <header class="site-header">
+    <div class="container">
+      <nav>
+        <a href="index.html" data-i18n="nav.home">Главная</a>
+        <a href="products.html" data-i18n="nav.products">Продукты</a>
+        <a href="tools.html" data-i18n="nav.tools">Инструменты</a>
+        <a href="resources.html" data-i18n="nav.resources">Ресурсы</a>
+        <a href="updates.html" data-i18n="nav.updates">Что нового</a>
+        <a href="membership.html" data-i18n="nav.membership">Членство</a>
+        <a href="about.html" data-i18n="nav.about">О студии</a>
+        <a href="account.html" data-i18n="nav.account">Аккаунт</a>
+        <span class="lang-switch">
+          <button type="button" data-lang="ru">RU</button>
+          <button type="button" data-lang="uz">UZ</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
 `;
 const footerHTML= `
 <footer class="site-footer">
@@ -23,10 +29,11 @@ const footerHTML= `
 function createProductCard(product) {
    return `
    <article class="card">
-    <h3>${product.name}</h3>
-    <p>${product.description}</p>
-    <p class="price">${product.price}</p>
-    <p class="status">${product.status}</p>
+    <h3>${pick(product, "name")}</h3>
+    <p>${pick(product, "description")}</p>
+    <p class="price"${tv(product.price)}></p>
+    <p class="status">${tv(product.status)}</p>
+    <p class="category">${tv(product.category)}</p>
     <a class="button" href="product.html?id=${product.id}">Подробнее</a>
    </article>
    `;
@@ -50,3 +57,6 @@ const favicon = document.createElement("link");
 favicon.rel = "icon";
 favicon.href = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>";
 document.head.appendChild(favicon);
+if (typeof applyTranslations === "function") {
+  applyTranslations();
+}
